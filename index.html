@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Sentinel Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">●</div>
+                <div>
+                    <h1>Sentinel Pro</h1>
+                    <p>IoT Industrial</p>
+                </div>
+            </div>
+
+            <section class="form-box">
+                <h2>Provisionar Sensor</h2>
+
+                <label for="nomeSensor">Nome do ativo</label>
+                <input 
+                    type="text" 
+                    id="nomeSensor" 
+                    placeholder="Ex: Termopar Forno 01"
+                >
+
+                <p class="preview">
+                    Preview: <span id="previewNome">Aguardando nome do sensor...</span>
+                </p>
+
+                <label for="tipoSensor">Categoria técnica</label>
+                <select id="tipoSensor">
+                    <option value="">Selecione o tipo</option>
+                    <option value="TEMPERATURA">Temperatura</option>
+                    <option value="PRESSAO">Pressão</option>
+                    <option value="UMIDADE">Umidade</option>
+                </select>
+
+                <label for="valorSensor">Valor operacional</label>
+                <input 
+                    type="number" 
+                    id="valorSensor" 
+                    placeholder="Ex: 45"
+                >
+
+                <button id="btnAdicionar">Adicionar Sensor</button>
+            </section>
+
+            <p class="footer">Painel Industrial - SENAI RP</p>
+        </aside>
+
+        <section class="content">
+            <header class="topbar">
+                <div>
+                    <h2>Painel de Telemetria Operacional</h2>
+                    <p>Monitoramento preditivo em tempo real dos ativos da planta industrial.</p>
+                </div>
+
+                <div class="status-geral" id="statusGeral">
+                    SISTEMA NORMAL
+                </div>
+            </header>
+
+            <section class="legenda">
+                <span>Limites de risco:</span>
+                <strong>Temperatura &gt; 50°C</strong>
+                <strong>Pressão &gt; 100 Bar</strong>
+                <strong>Umidade &lt; 30% ou &gt; 80%</strong>
+            </section>
+
+            <section class="area-cards">
+                <div class="section-title">
+                    <h3>Dispositivos em Campo</h3>
+                    <p id="contadorSensores">0 sensores cadastrados</p>
+                </div>
+
+                <div class="cards-grid" id="cardsSensores"></div>
+            </section>
+
+            <section class="chart-box">
+                <div class="section-title">
+                    <h3>Análise Consolidada das Médias da Planta</h3>
+                    <p>Média por categoria técnica</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="graficoMedias"></canvas>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
